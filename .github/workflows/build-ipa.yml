@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 30
 
     defaults:
@@ -57,8 +57,10 @@ jobs:
                   for path in sorted(workspace.iterdir()):
                       if path.suffix.lower() != ".zip":
                           continue
+
                       if not path.is_file():
                           continue
+
                       if not zipfile.is_zipfile(path):
                           continue
 
